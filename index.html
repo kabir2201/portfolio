@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Full Stack Dev — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --violet:#6C4CE0;
+    --black:#0D0D0D;
+    --white:#FFFFFF;
+    --lime:#D4FF3F;
+    --pink:#FF5CA8;
+    --gray:#8A85A8;
+    --border:3px solid var(--black);
+    --shadow:6px 6px 0 var(--black);
+    --shadow-sm:4px 4px 0 var(--black);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--violet);
+    color:var(--black);
+    font-family:'Inter',sans-serif;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--lime); color:var(--black);}
+
+  h1,h2,h3{font-family:'Space Grotesk',sans-serif; font-weight:700; line-height:1.05;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 28px;}
+
+  /* NAV */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:var(--violet);
+    border-bottom:var(--border);
+  }
+  nav .wrap{display:flex; align-items:center; justify-content:space-between; height:72px;}
+  .brand{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:20px; letter-spacing:-0.02em;}
+  .brand span{color:var(--lime);}
+  .navlinks{display:flex; gap:28px; font-family:'JetBrains Mono',monospace; font-size:13px; text-transform:uppercase; letter-spacing:0.04em;}
+  .navlinks a{position:relative; padding-bottom:2px;}
+  .navlinks a:hover{color:var(--lime);}
+  .navlinks{display:flex;}
+  @media (max-width:640px){ .navlinks{display:none;} }
+
+  /* MARQUEE */
+  .marquee-strip{
+    background:var(--black); color:var(--white);
+    border-bottom:var(--border);
+    overflow:hidden; white-space:nowrap;
+    padding:10px 0;
+  }
+  .marquee-track{display:inline-block; animation:scroll 22s linear infinite;}
+  .marquee-track span{font-family:'JetBrains Mono',monospace; font-size:14px; margin-right:36px; letter-spacing:0.03em;}
+  .marquee-track span.accent{color:var(--lime);}
+  @keyframes scroll{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+
+  /* HERO */
+  .hero{padding:90px 0 70px; position:relative;}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--black); color:var(--lime);
+    font-family:'JetBrains Mono',monospace; font-size:12px;
+    padding:6px 12px; border-radius:20px; margin-bottom:24px;
+    text-transform:uppercase; letter-spacing:0.05em;
+  }
+  .eyebrow::before{content:''; width:8px; height:8px; background:var(--lime); border-radius:50%; display:inline-block; animation:pulse 1.6s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;} 50%{opacity:0.3;}}
+
+  .hero h1{
+    font-size:clamp(48px, 9vw, 108px);
+    color:var(--white);
+    -webkit-text-stroke:2px var(--black);
+    text-shadow: 5px 5px 0 var(--black);
+    letter-spacing:-0.03em;
+  }
+  .hero h1 .hl{
+    background:var(--lime); color:var(--black);
+    -webkit-text-stroke:0;
+    padding:0 10px;
+    display:inline-block;
+    transform:rotate(-2deg);
+    text-shadow:none;
+    box-shadow:5px 5px 0 var(--black);
+  }
+  .hero-sub{
+    margin-top:28px; max-width:560px;
+    font-size:18px; color:var(--white); opacity:0.92;
+  }
+  .hero-cta{display:flex; gap:16px; margin-top:36px; flex-wrap:wrap;}
+  .btn{
+    font-family:'JetBrains Mono',monospace; font-weight:700; font-size:14px;
+    text-transform:uppercase; letter-spacing:0.03em;
+    padding:14px 26px; border:var(--border); border-radius:0;
+    background:var(--white); color:var(--black);
+    box-shadow:var(--shadow-sm);
+    transition:transform .15s ease, box-shadow .15s ease;
+    cursor:pointer; display:inline-block;
+  }
+  .btn:hover{ transform:translate(-3px,-3px); box-shadow:8px 8px 0 var(--black); }
+  .btn.primary{background:var(--lime);}
+  .btn.ghost{background:transparent; color:var(--white); border-color:var(--white); box-shadow:none;}
+  .btn.ghost:hover{background:var(--white); color:var(--black); box-shadow:var(--shadow-sm); border-color:var(--black);}
+
+  /* SECTION LABEL */
+  .section{padding:80px 0;}
+  .section.dark{background:var(--black); color:var(--white); border-top:var(--border); border-bottom:var(--border);}
+  .label{
+    font-family:'JetBrains Mono',monospace; font-size:13px; text-transform:uppercase;
+    letter-spacing:0.08em; color:var(--pink); margin-bottom:14px; display:block;
+  }
+  .section.dark .label{color:var(--lime);}
+  .section h2{font-size:clamp(30px,5vw,48px); margin-bottom:20px;}
+
+  /* ABOUT */
+  .about-grid{display:grid; grid-template-columns:1.3fr 1fr; gap:48px; align-items:start;}
+  @media (max-width:800px){ .about-grid{grid-template-columns:1fr;} }
+  .about-text p{font-size:17px; line-height:1.7; margin-bottom:16px; opacity:0.95;}
+  .stat-card{
+    background:var(--white); color:var(--black);
+    border:var(--border); box-shadow:var(--shadow-sm);
+    padding:20px; margin-bottom:16px;
+  }
+  .stat-card .num{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:34px; color:var(--violet);}
+  .stat-card .lbl{font-family:'JetBrains Mono',monospace; font-size:12px; text-transform:uppercase; opacity:0.7;}
+
+  /* TERMINAL SIGNATURE */
+  .terminal{
+    background:#111; border:var(--border); box-shadow:8px 8px 0 var(--lime);
+    max-width:640px; margin-top:40px; overflow:hidden;
+  }
+  .term-bar{
+    background:#1f1f1f; padding:10px 14px; display:flex; gap:8px; border-bottom:2px solid #333;
+  }
+  .term-bar span{width:11px; height:11px; border-radius:50%; display:inline-block;}
+  .term-bar .r{background:#FF5F56;} .term-bar .y{background:#FFBD2E;} .term-bar .g{background:#27C93F;}
+  .term-body{padding:20px; font-family:'JetBrains Mono',monospace; font-size:13.5px; color:#B7FF6E; min-height:170px; line-height:1.8;}
+  .term-body .prompt{color:#7A85FF;}
+  .term-body .out{color:#ccc;}
+  .cursor{display:inline-block; width:8px; background:#B7FF6E; animation:blink 1s step-end infinite;}
+  @keyframes blink{50%{opacity:0;}}
+
+  /* PROJECTS - BENTO */
+  .bento{
+    display:grid; grid-template-columns:repeat(6,1fr); gap:22px; margin-top:40px;
+  }
+  .card{
+    border:var(--border); background:var(--white); color:var(--black);
+    box-shadow:var(--shadow); padding:26px;
+    display:flex; flex-direction:column; justify-content:space-between;
+    transition:transform .18s ease, box-shadow .18s ease;
+    position:relative;
+  }
+  .card:hover{transform:translate(-4px,-4px); box-shadow:11px 11px 0 var(--black);}
+  .card.big{grid-column:span 4;}
+  .card.small{grid-column:span 2;}
+  .card.soon{grid-column:span 6; background:var(--lime);}
+  @media (max-width:800px){
+    .bento{grid-template-columns:1fr;}
+    .card.big, .card.small, .card.soon{grid-column:span 1;}
+  }
+  .card-top{display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:18px;}
+  .tag{
+    font-family:'JetBrains Mono',monospace; font-size:11px; text-transform:uppercase;
+    background:var(--black); color:var(--lime); padding:4px 10px; letter-spacing:0.04em;
+  }
+  .card.soon .tag{background:var(--black); color:var(--lime);}
+  .card h3{font-size:26px; margin-bottom:10px;}
+  .card p{font-size:14.5px; line-height:1.6; opacity:0.85; margin-bottom:18px;}
+  .card-link{
+    font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:700;
+    display:inline-flex; align-items:center; gap:6px;
+  }
+  .card-link:hover{color:var(--violet);}
+  .stack-row{display:flex; gap:8px; flex-wrap:wrap; margin-top:6px;}
+  .chip{font-family:'JetBrains Mono',monospace; font-size:11px; border:2px solid var(--black); padding:2px 8px;}
+
+  /* CONTACT */
+  .contact-box{
+    border:var(--border); background:var(--white); color:var(--black);
+    box-shadow:var(--shadow); padding:48px; margin-top:36px;
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:24px;
+  }
+  .contact-box h3{font-size:30px; margin-bottom:8px;}
+  .contact-links{display:flex; gap:14px; flex-wrap:wrap;}
+
+  /* EDUCATION */
+  .edu-box{
+    border:var(--border); background:var(--black); color:var(--white);
+    box-shadow:var(--shadow); padding:40px; margin-top:40px;
+  }
+  .edu-top{display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:16px; margin-bottom:34px;}
+  .edu-top h3{font-size:24px; color:var(--white);}
+  .edu-top p{font-family:'JetBrains Mono',monospace; font-size:12.5px; color:var(--lime); margin-top:6px;}
+  .edu-pct{font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:38px; color:var(--lime);}
+  .edu-pct-lbl{font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--gray); text-transform:uppercase; text-align:right;}
+
+  .edu-track{position:relative; height:6px; background:#2A2A33; border-radius:6px; margin:0 20px;}
+  .edu-fill{position:absolute; left:0; top:0; height:100%; background:var(--lime); border-radius:6px; width:0%; transition:width 1.6s cubic-bezier(.22,1,.36,1);}
+  .edu-nodes{display:flex; justify-content:space-between; margin-top:-16px; padding:0 4px; gap:6px; overflow-x:auto;}
+  .edu-node{display:flex; flex-direction:column; align-items:center; gap:8px; width:50px; flex-shrink:0;}
+  .edu-dot{
+    width:30px; height:30px; border-radius:50%; background:var(--black); border:3px solid #2A2A33;
+    display:flex; align-items:center; justify-content:center; font-family:'JetBrains Mono',monospace;
+    font-size:12px; font-weight:700; color:var(--gray); z-index:2; transition:all .4s ease;
+  }
+  .edu-dot.done{border-color:var(--lime); color:var(--lime);}
+  .edu-dot.current{border-color:var(--pink); color:var(--pink); box-shadow:0 0 0 0 rgba(255,92,168,0.5); animation:edu-pulse 2s infinite;}
+  @keyframes edu-pulse{
+    0%{box-shadow:0 0 0 0 rgba(255,92,168,0.45);}
+    70%{box-shadow:0 0 0 9px rgba(255,92,168,0);}
+    100%{box-shadow:0 0 0 0 rgba(255,92,168,0);}
+  }
+  .edu-node-lbl{font-family:'JetBrains Mono',monospace; font-size:10.5px; color:var(--gray); text-align:center;}
+  .edu-node.current .edu-node-lbl{color:var(--white); font-weight:700;}
+  .edu-months{display:flex; gap:3px; margin-top:2px;}
+  .edu-month{
+    width:14px; height:14px; border-radius:4px; display:flex; align-items:center; justify-content:center;
+    font-family:'JetBrains Mono',monospace; font-size:8.5px; font-weight:700;
+    background:#1B1B22; color:#4A4A56; border:1px solid #2A2A33;
+  }
+  .edu-month.reached{background:var(--lime); color:var(--black); border-color:var(--lime);}
+  .edu-month.reached.pink{background:var(--pink); border-color:var(--pink); color:var(--black);}
+
+  .edu-breakdown{margin-top:44px;}
+  .edu-breakdown-hdr{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--gray); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:16px;}
+  .edu-month-row{display:flex; justify-content:space-between; gap:8px;}
+  .edu-month-unit{display:flex; flex-direction:column; align-items:center; gap:8px; flex:1;}
+  .edu-month-dot{width:16px; height:16px; border-radius:50%; background:#2A2A33; transition:background .3s ease;}
+  .edu-month-dot.current{background:var(--pink);}
+  .edu-month-dot.marker{background:var(--gray);}
+  .edu-month-txt{font-family:'JetBrains Mono',monospace; font-size:10.5px; color:var(--gray); text-align:center;}
+  .edu-month-txt strong{color:var(--white);}
+  .edu-month-unit.current .edu-month-txt strong{color:var(--pink);}
+
+  footer{
+    background:var(--black); color:var(--white); text-align:center;
+    padding:26px 0; font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:0.04em;
+    border-top:var(--border);
+  }
+  footer .lime{color:var(--lime);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">DEV<span>.</span>PORTFOLIO</div>
+    <div class="navlinks">
+      <a href="#work">Work</a>
+      <a href="#education">Education</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <span>LARAVEL</span><span class="accent">•</span><span>PHP</span><span class="accent">•</span><span>VUE.JS</span><span class="accent">•</span><span>MYSQL</span><span class="accent">•</span><span>REST APIS</span><span class="accent">•</span><span>FULL STACK</span><span class="accent">•</span>
+    <span>LARAVEL</span><span class="accent">•</span><span>PHP</span><span class="accent">•</span><span>VUE.JS</span><span class="accent">•</span><span>MYSQL</span><span class="accent">•</span><span>REST APIS</span><span class="accent">•</span><span>FULL STACK</span><span class="accent">•</span>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Available for work</span>
+    <h1>FULL STACK<br><span class="hl">DEVELOPER</span></h1>
+    <p class="hero-sub">1–3 years deep in Laravel, PHP &amp; Vue — shipping restaurant sites, stores, and full products solo, end to end. Currently building an AI-powered social media automation tool.</p>
+    <div class="hero-cta">
+      <a href="#work" class="btn primary">See the work →</a>
+      <a href="#contact" class="btn ghost">Let's talk</a>
+    </div>
+  </div>
+</header>
+
+<section class="section" id="about">
+  <div class="wrap">
+    <span class="label">// 01 — about</span>
+    <h2>I build the whole thing, myself.</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I'm a full stack developer working primarily in <strong>Laravel/PHP on the backend</strong> and <strong>Vue on the frontend</strong> — the kind of stack that lets me take a project from empty repo to live product without waiting on anyone else.</p>
+        <p>Most of my work has been solo: client sites, e-commerce stores, and personal builds, each one handled front to back — routing, database, UI, deployment. Right now I'm designing a new project that automates video publishing across Instagram, YouTube, TikTok and Facebook, using AI to generate captions, hashtags and thumbnails.</p>
+        <div class="terminal">
+          <div class="term-bar"><span class="r"></span><span class="y"></span><span class="g"></span></div>
+          <div class="term-body">
+<span class="prompt">$</span> git log --oneline<br>
+<span class="out">a3f9c1 build: cafe-strada laravel backend</span><br>
+<span class="out">7e2b04 feat: graby store checkout flow</span><br>
+<span class="out">c81a2f style: kye bistro reservation UI</span><br>
+<span class="out">f00d9e init: oceangate eproject</span><br>
+<span class="prompt">$</span> php artisan serve<span class="cursor">&nbsp;</span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="stat-card"><div class="num">1–3</div><div class="lbl">Years Experience</div></div>
+        <div class="stat-card"><div class="num">Solo</div><div class="lbl">Every project, end to end</div></div>
+        <div class="stat-card"><div class="num">4+</div><div class="lbl">Shipped Projects</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="education">
+  <div class="wrap">
+    <span class="label">// 02 — education</span>
+    <h2>Currently studying.</h2>
+    <div class="edu-box">
+      <div class="edu-top">
+        <div>
+          <h3>Aptech — ADSE</h3>
+          <p>Advanced Diploma in Software Engineering · 3 years · 6 semesters · 6 months each</p>
+          <p style="color:var(--pink); margin-top:4px;" id="curSemLabel">Semester 3 · Month 1 of 6</p>
+        </div>
+        <div>
+          <div class="edu-pct" id="eduPct">0%</div>
+          <div class="edu-pct-lbl">Complete</div>
+        </div>
+      </div>
+      <div class="edu-track"><div class="edu-fill" id="eduFill"></div></div>
+      <div class="edu-nodes" id="eduNodes"></div>
+
+      <div class="edu-breakdown">
+        <div class="edu-breakdown-hdr" id="eduBreakdownHdr">Semester 3 breakdown:</div>
+        <div class="edu-month-row" id="eduMonthRow"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section dark" id="work">
+  <div class="wrap">
+    <span class="label">// 03 — work</span>
+    <h2>Selected projects.</h2>
+    <div class="bento">
+
+      <div class="card big">
+        <div>
+          <div class="card-top"><span class="tag">Restaurant</span></div>
+          <h3>Kye Bistro</h3>
+          <p>Continental fine-dining site for a DHA Karachi restaurant — reservation flow, full menu, sheesha lounge menu, and location/contact pages.</p>
+        </div>
+        <div>
+          <div class="stack-row"><span class="chip">Vue</span><span class="chip">Vercel</span></div>
+          <a href="https://kye-bistro-restaurant-pdpe.vercel.app/" target="_blank" class="card-link">Visit site →</a>
+        </div>
+      </div>
+
+      <div class="card small">
+        <div>
+          <div class="card-top"><span class="tag">E-Commerce</span></div>
+          <h3>Graby</h3>
+          <p>Beauty e-commerce storefront with full cart and account flow — frontend complete and live. Backend integration (Laravel + MySQL) launching soon.</p>
+        </div>
+        <div>
+          <div class="stack-row"><span class="chip">Vue</span><span class="chip">Vercel</span></div>
+          <a href="https://grabycom.vercel.app/" target="_blank" class="card-link">Visit site →</a>
+        </div>
+      </div>
+
+      <div class="card small">
+        <div>
+          <div class="card-top"><span class="tag">Laravel</span></div>
+          <h3>Cafe Strada</h3>
+          <p>Laravel-powered cafe site, full backend build.</p>
+        </div>
+        <a href="https://www.mediafire.com/file/kbvslwcay0fiz0w/cafe-strada-laravel.zip/file" target="_blank" class="card-link">Download →</a>
+      </div>
+
+      <div class="card big">
+        <div>
+          <div class="card-top"><span class="tag">E-Commerce</span></div>
+          <h3>OceanGate</h3>
+          <p>Enterprise data storage e-commerce site — hard drives, NAS, data center &amp; RAID product lineup, multi-page build with cart-style product pages.</p>
+        </div>
+        <div>
+          <div class="stack-row"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JS</span></div>
+          <a href="https://kabir2201.github.io/E-project-2025/index.html" target="_blank" class="card-link">Visit site →</a>
+        </div>
+      </div>
+
+      <div class="card big">
+        <div>
+          <div class="card-top"><span class="tag">Laravel</span></div>
+          <h3>Hospital Management System</h3>
+          <p>Full backend build for hospital operations — patient records, appointments and admin flows, powered by Laravel with a MySQL database.</p>
+        </div>
+        <div>
+          <div class="stack-row"><span class="chip">Laravel</span><span class="chip">MySQL</span></div>
+          <a href="https://www.mediafire.com/file/6azygdtkxdfh2cb/eproject.zip/file" target="_blank" class="card-link">Download →</a>
+        </div>
+      </div>
+
+      <div class="card soon">
+        <div class="card-top"><span class="tag">In Progress</span></div>
+        <h3>Social Auto-Publish Engine</h3>
+        <p>A tool where users bulk-upload videos and the system auto-generates captions, hashtags &amp; thumbnails via the Claude/OpenAI API, then publishes straight to Instagram, YouTube, TikTok &amp; Facebook through each platform's official API.</p>
+        <div class="stack-row"><span class="chip">Laravel</span><span class="chip">Queues</span><span class="chip">AI API</span><span class="chip">Platform APIs</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="wrap">
+    <span class="label">// 04 — contact</span>
+    <h2>Got a project in mind?</h2>
+    <div class="contact-box">
+      <div>
+        <h3>Let's build it.</h3>
+        <p class="mono" style="font-size:13px; opacity:0.7;">Reply within 24 hours, usually faster.</p>
+      </div>
+      <div class="contact-links">
+        <a href="mailto:kabir2k2six@gmail.com" class="btn primary">Email me</a>
+        <a href="https://github.com/kabir2201" target="_blank" class="btn ghost" style="color:var(--black); border-color:var(--black);">GitHub</a>
+        <a href="https://www.linkedin.com/in/kabir-undefined-789734428" target="_blank" class="btn ghost" style="color:var(--black); border-color:var(--black);">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  built with laravel energy &amp; too much coffee — <span class="lime">© 2026</span>
+</footer>
+
+<script>
+  const COURSE_START_DATE = new Date('2025-07-27T00:00:00');
+  const TOTAL_SEMESTERS = 6;
+  const MONTHS_PER_SEMESTER = 6;
+  const TOTAL_MONTHS = TOTAL_SEMESTERS * MONTHS_PER_SEMESTER;
+
+  function getCourseStatus(){
+    const now = new Date();
+    let monthsElapsed = (now.getFullYear() - COURSE_START_DATE.getFullYear()) * 12
+      + (now.getMonth() - COURSE_START_DATE.getMonth())
+      + (now.getDate() - COURSE_START_DATE.getDate()) / 30.44;
+    monthsElapsed = Math.max(0, Math.min(monthsElapsed, TOTAL_MONTHS));
+
+    const currentSemester = Math.min(TOTAL_SEMESTERS, Math.floor(monthsElapsed / MONTHS_PER_SEMESTER) + 1);
+    const monthIntoCurrent = Math.min(MONTHS_PER_SEMESTER, Math.floor(monthsElapsed % MONTHS_PER_SEMESTER) + 1);
+    const percent = Math.round((monthsElapsed / TOTAL_MONTHS) * 100);
+
+    return { currentSemester, monthIntoCurrent, percent };
+  }
+
+  function renderEducation(){
+    const status = getCourseStatus();
+    const CURRENT_SEMESTER = status.currentSemester;
+    const MONTHS_INTO_CURRENT = status.monthIntoCurrent;
+    const eduPct = status.percent;
+
+    document.getElementById('eduNodes').innerHTML = '';
+    const eduNodesEl = document.getElementById('eduNodes');
+    for (let i = 1; i <= TOTAL_SEMESTERS; i++){
+      let cls = 'upcoming';
+      if (i < CURRENT_SEMESTER) cls = 'done';
+      else if (i === CURRENT_SEMESTER) cls = 'current';
+
+      const node = document.createElement('div');
+      node.className = 'edu-node' + (cls === 'current' ? ' current' : '');
+      node.innerHTML = `
+        <div class="edu-dot ${cls}">${cls === 'done' ? '✓' : i}</div>
+        <div class="edu-node-lbl">Sem ${i}</div>
+      `;
+      eduNodesEl.appendChild(node);
+    }
+
+    document.getElementById('eduFill').style.width = eduPct + '%';
+    document.getElementById('eduPct').textContent = eduPct + '%';
+    document.getElementById('curSemLabel').textContent = `Semester ${CURRENT_SEMESTER} · Month ${MONTHS_INTO_CURRENT} of ${MONTHS_PER_SEMESTER}`;
+
+    document.getElementById('eduBreakdownHdr').textContent = `Semester ${CURRENT_SEMESTER} breakdown:`;
+    const eduMonthRow = document.getElementById('eduMonthRow');
+    eduMonthRow.innerHTML = '';
+    for (let m = 1; m <= MONTHS_PER_SEMESTER; m++){
+      const unit = document.createElement('div');
+      let dotCls = '';
+      let label = `M${m}`;
+      if (m === MONTHS_INTO_CURRENT){
+        dotCls = 'current';
+        label = `<strong>M${m}</strong> (Current)`;
+        unit.className = 'edu-month-unit current';
+      } else if (m === 1){
+        dotCls = 'marker';
+        label = `<strong>M1</strong> (Start)`;
+        unit.className = 'edu-month-unit';
+      } else if (m === MONTHS_PER_SEMESTER){
+        dotCls = 'marker';
+        label = `<strong>M${m}</strong> (End)`;
+        unit.className = 'edu-month-unit';
+      } else {
+        unit.className = 'edu-month-unit';
+      }
+      unit.innerHTML = `<div class="edu-month-dot ${dotCls}"></div><div class="edu-month-txt">${label}</div>`;
+      eduMonthRow.appendChild(unit);
+    }
+  }
+
+  renderEducation();
+  setInterval(renderEducation, 60000);
+
+  // Card tilt on mouse move
+  document.querySelectorAll('.card').forEach(card=>{
+    card.addEventListener('mousemove', e=>{
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left)/r.width - 0.5;
+      const y = (e.clientY - r.top)/r.height - 0.5;
+      card.style.transform = `translate(-4px,-4px) rotate(${x*1.2}deg)`;
+    });
+    card.addEventListener('mouseleave', ()=>{ card.style.transform=''; });
+  });
+</script>
+
+</body>
+</html>
